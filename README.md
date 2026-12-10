@@ -1,42 +1,47 @@
 # rfcseattle.com
 
-The website for Run for Chinatown Seattle, a community running group that meets
-in the Chinatown-International District. This repo is just the pages: plain HTML,
-one stylesheet, a few images. No build step, no framework.
+This is the website for Run for Chinatown Seattle. We're a running group that
+meets up in the Chinatown-International District.
+
+The whole site is a few HTML files, one CSS file, and some images. There's
+nothing to install or build. Open `index.html` in a browser and you're looking
+at the site.
 
 | File | What it is |
 | --- | --- |
 | `index.html` | The home page |
-| `styles.css` | All the styling |
+| `styles.css` | Colors, fonts, layout |
 | `img/` | Logo, photos, QR code |
-| `privacy.html` | Privacy note linked from the footer |
-| `thanks.html`, `confirmed.html`, `expired.html` | Pages the email signup sends people to |
-| `404.html` | Not-found page |
+| `privacy.html` | The privacy page linked in the footer |
+| `thanks.html`, `confirmed.html`, `expired.html` | Pages people land on after signing up for emails |
+| `404.html` | The "page not found" page |
 
-The signup form posts to a small API that is not in this repo. Leave the form's
-`action` and field names as they are and it will keep working.
+The email signup box at the bottom of the home page talks to something that
+isn't in this repo. As long as you don't change the form's `action` or the
+`name` of its fields, it keeps working.
 
-## Making a change
+## Want to change something?
 
-1. Fork this repo (button at the top right).
-2. Edit the file in your fork. For small text changes GitHub's pencil icon works
-   fine; for anything bigger, clone it and open `index.html` in a browser to see
-   your change.
-3. Open a pull request back to this repo. Say in a sentence what you changed.
-4. An automatic check confirms the HTML is well formed and that every image and
-   link points at a real file. An organizer looks it over, maybe asks for a tweak,
-   and merges.
-5. Merging publishes it. The live site updates within about a minute.
+1. Hit the Fork button at the top right. That gives you your own copy.
+2. Make your edit in your copy. For a typo or a wording change, the pencil icon
+   on GitHub is enough. For anything bigger, download your copy and open
+   `index.html` in a browser to see what it looks like.
+3. Open a pull request back to this repo and say in a line what you changed.
+4. GitHub runs a quick check to make sure the HTML isn't broken and that every
+   image and link still points somewhere real. One of us reads it over, maybe
+   asks for a tweak, and merges it.
+5. Once it's merged, the live site updates in about a minute.
 
-## Things to keep in mind
+## A few things we care about
 
-- Keep the tone human. The site is for neighbors, not customers.
-- Keep the page fast and simple. Avoid adding scripts, fonts or libraries.
-- Photos: compress to a reasonable size (under ~300 KB) and credit the
-  photographer if it isn't ours.
-- Don't put personal emails or phone numbers on the site. Use crew@rfcseattle.com.
-- Don't change `action` or `name` attributes in the signup form.
+- Write like you're talking to a neighbor.
+- Keep the site light. No scripts, web fonts, or libraries unless there's a
+  really good reason.
+- Shrink photos before adding them (under 300 KB or so). If it's not our photo,
+  credit whoever took it.
+- No personal emails or phone numbers on the site. Use crew@rfcseattle.com.
+- Leave the signup form's `action` and field names alone.
 
 ## Questions
 
-Email crew@rfcseattle.com or find us on Instagram at @rfc.seattle.
+Email crew@rfcseattle.com or message us on Instagram, @rfc.seattle.
