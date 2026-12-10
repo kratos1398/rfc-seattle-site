@@ -21,9 +21,6 @@ jobs:
     name: Publish to rfcseattle.com
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: production
-      url: https://rfcseattle.com
     steps:
       - uses: actions/checkout@v4
 
