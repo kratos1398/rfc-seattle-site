@@ -1,0 +1,49 @@
+name: Deploy
+
+# Every push to main (normally a merged pull request) copies the files in this
+# repo to the website bucket and clears the CDN cache. The AWS role it assumes
+# can only write website files and invalidate the cache; nothing else.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: Publish to rfcseattle.com
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://rfcseattle.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assume the site deploy role
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-west-2
+
+      - name: Upload files
+        run: |
+          aws s3 sync . "s3://${{ vars.SITE_BUCKET }}" \
+            --delete \
+            --cache-control "max-age=600" \
+            --exclude ".git/*" --exclude ".github/*" --exclude ".htmlvalidate.json" \
+            --exclude "README.md" --exclude "LICENSE" \
+            --exclude "previews/*" --exclude "backups/*" --exclude "inbound/*"
+
+      - name: Clear the CDN cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*" > /dev/null

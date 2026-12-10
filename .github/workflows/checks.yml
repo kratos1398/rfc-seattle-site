@@ -1,0 +1,33 @@
+name: Checks
+
+# Runs on every pull request. Makes sure the HTML parses and every local image,
+# stylesheet and link points at a file that actually exists in this repo.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Check pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: HTML is well formed
+        run: |
+          npx --yes html-validate@8 --config .htmlvalidate.json "*.html"
+
+      - name: Every local link and image points at a real file
+        run: |
+          set -e
+          missing=0
+          for ref in $(grep -ohE '(src|href)="/[^"#?]+' *.html | sed -E 's/.*="\///' | sort -u); do
+            case "$ref" in
+              api/*|previews/*) continue ;;
+            esac
+            if [ ! -f "$ref" ]; then echo "missing: /$ref"; missing=1; fi
+          done
+          exit $missing
