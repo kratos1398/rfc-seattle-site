@@ -12,6 +12,7 @@ at the site.
 | `index.html` | The home page |
 | `styles.css` | Colors, fonts, layout |
 | `img/` | Logo, photos, QR code |
+| `fonts/` | The two typefaces, Barlow Condensed and Newsreader, served from here so nothing loads from Google |
 | `privacy.html` | The privacy page linked in the footer |
 | `thanks.html`, `confirmed.html`, `expired.html` | Pages people land on after signing up for emails |
 | `404.html` | The "page not found" page |
@@ -35,8 +36,8 @@ isn't in this repo. As long as you don't change the form's `action` or the
 ## A few things we care about
 
 - Write like you're talking to a neighbor.
-- Keep the site light. No scripts, web fonts, or libraries unless there's a
-  really good reason.
+- Keep the site light. No scripts or libraries unless there's a really good
+  reason. The two fonts in `fonts/` are plenty.
 - Shrink photos before adding them (under 300 KB or so). If it's not our photo,
   credit whoever took it.
 - No personal emails or phone numbers on the site. Use crew@rfcseattle.com.
