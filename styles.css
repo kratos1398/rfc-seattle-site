@@ -70,7 +70,7 @@ img { max-width: 100%; height: auto; }
   border-bottom: 2px solid var(--gold);
 }
 
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 22px 56px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 24px 56px; }
 
 /* Masthead -------------------------------------------------------- */
 .mast {
@@ -105,22 +105,32 @@ img { max-width: 100%; height: auto; }
 .mast .aside a:hover { color: var(--red); }
 
 /* Intro ----------------------------------------------------------- */
-.intro {
-  display: grid;
-  grid-template-columns: 1fr 150px;
-  gap: 28px;
-  align-items: start;
-  padding: 34px 0 10px;
-}
+.intro { padding: 34px 0 6px; }
 .intro p {
-  font-size: 24px;
-  line-height: 1.4;
+  font-size: 26px;
+  line-height: 1.35;
   margin: 0;
-  max-width: 30ch;
+  max-width: 34ch;
   font-variation-settings: "opsz" 24;
 }
-.intro p + p { margin-top: 18px; font-size: 20px; max-width: 36ch; color: var(--ink-2); }
-.intro .runner { border: 1px solid var(--rule); display: block; margin-top: 8px; }
+.intro p + p { margin-top: 16px; font-size: 21px; max-width: 48ch; color: var(--ink-2); }
+
+/* Photos ---------------------------------------------------------- */
+.lead { margin: 26px 0 0; }
+.lead img { display: block; width: 100%; height: auto; }
+
+/* A photo beside the text it goes with. */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px 40px;
+  align-items: start;
+}
+.pair.wide-text { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.pair > figure img { display: block; width: 100%; height: auto; }
+.pair .text h2 { margin-top: 0; }
+.pair .text p { max-width: 48ch; }
+.pair .text dd { max-width: 48ch; }
 
 /* The weekly run, set like the front of the flyer --------------------- */
 .when {
@@ -179,7 +189,6 @@ p { margin: 0 0 14px; max-width: 62ch; }
 p:last-child { margin-bottom: 0; }
 
 figure { margin: 0; }
-figure.photo { margin-top: 28px; }
 figure img { display: block; width: 100%; height: auto; }
 figcaption {
   font-size: 15px;
@@ -190,8 +199,9 @@ figcaption {
 }
 figcaption .credit { font-style: normal; font-size: 13px; display: block; margin-top: 2px; }
 
-.map { margin-top: 20px; border: 1px solid var(--rule); }
-.map iframe { display: block; width: 100%; height: 320px; border: 0; }
+.map { border: 1px solid var(--rule); }
+.map iframe { display: block; width: 100%; height: 100%; min-height: 300px; border: 0; }
+.pair .map { height: 100%; min-height: 300px; }
 
 /* Questions, as a plain list with the question set in the display face. */
 dl { margin: 0; }
@@ -286,6 +296,11 @@ main.note ul { padding-left: 22px; max-width: 62ch; }
 main.note li { margin: 6px 0; }
 
 /* Phones ---------------------------------------------------------- */
+@media (max-width: 700px) {
+  .pair, .pair.wide-text { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .pair > figure.after { order: 2; }
+}
+
 @media (max-width: 560px) {
   body { font-size: 18px; }
   .wrap { padding: 0 18px 48px; }
@@ -293,11 +308,9 @@ main.note li { margin: 6px 0; }
   .mast .seal { width: 56px; }
   .mast .word { font-size: 30px; }
   .mast .aside { display: none; }
-  .intro { display: block; padding-top: 26px; }
+  .intro { padding-top: 24px; }
   .intro p { font-size: 22px; }
   .intro p + p { font-size: 19px; }
-  .intro .runner { float: right; width: 92px; margin: 4px 0 10px 16px; }
-  .intro::after { content: ""; display: block; clear: both; }
   .when .big { font-size: 46px; gap: 0 14px; }
   .when .rows li { grid-template-columns: 6.5em 1fr; font-size: 18px; }
   h2 { font-size: 27px; }
