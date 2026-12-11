@@ -179,6 +179,7 @@ p { margin: 0 0 14px; max-width: 62ch; }
 p:last-child { margin-bottom: 0; }
 
 figure { margin: 0; }
+figure.photo { margin-top: 28px; }
 figure img { display: block; width: 100%; height: auto; }
 figcaption {
   font-size: 15px;
